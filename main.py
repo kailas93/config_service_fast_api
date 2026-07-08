@@ -73,8 +73,10 @@ for k, v in os.environ.items():
             config["workers"] = v
 
 
-def to_bool(x):
-    return str(x).lower() in ["1", "true", "yes"]
+def to_bool(value):
+    return str(value).strip().lower() in (
+        "1", "true", "yes", "on"
+    )
 
 
 @app.get("/effective-config")
