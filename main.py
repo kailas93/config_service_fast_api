@@ -100,3 +100,10 @@ def effective_config(set: list[str] = Query(default=[])):
     final["api_key"] = "*****"
 
     return final
+
+@app.get("/env")
+def env():
+    return {
+        "APP_PORT": os.getenv("APP_PORT"),
+        "APP_DEBUG": os.getenv("APP_DEBUG"),
+    }
